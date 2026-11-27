@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ikhwezi AI</title>
+<meta name="theme-color" content="#0F1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ikhwezi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1424;--s1:#181F36;--s2:#212A47;--line:#3A4570;--line2:#4A5683;--tx:#F3EFE6;--mut:#A9B1C9;--mut2:#C9CFE2;--gold:#F5B94A;--coral:#FF9E7A;--teal:#5FD3C0;--warn:#2A2230}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+main{flex:1;padding:18px 20px 120px 20px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:500}
+h1,h2,h3,p{margin:0}
+h1.big{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:34px;line-height:1.1}
+h2.sec{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:24px;margin-top:26px}
+.mut{color:var(--mut)} .mut2{color:var(--mut2)}
+.lab{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px}
+.card{background:var(--s1);border-radius:16px;padding:14px;margin-bottom:10px}
+.card.hi{background:var(--s2);border:1px solid var(--line2)}
+.card.gold{background:var(--s2);border:1px solid var(--gold)}
+.card.warn{background:var(--warn);border:1px solid var(--coral)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.t1{font-size:15px;font-weight:500;line-height:1.35} .t2{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.4}
+.btn{min-height:46px;padding:0 18px;border-radius:13px;border:0;background:var(--gold);color:#0F1424;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2);font-weight:500}
+.btn.danger{background:transparent;color:var(--coral);border:1px solid var(--coral);font-weight:500}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5}
+.btns{display:flex;gap:10px;margin-top:12px}.btns .btn{flex:1}
+.link{background:none;border:0;color:var(--coral);font:500 14px Inter,sans-serif;min-height:44px;padding:0 10px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--s1);color:var(--tx);font:500 14px Inter,sans-serif;cursor:pointer;margin:0 8px 8px 0}
+.chip.on{border-color:var(--gold);background:var(--s2)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mut)}
+.tag.ok{background:var(--teal);color:#0F1424;border-color:var(--teal);font-weight:600}
+.tag.gold{color:var(--gold);border-color:var(--gold)}
+.tog{width:48px;height:44px;border:0;background:none;padding:0;cursor:pointer;flex:none}
+.tog i{display:block;width:44px;height:26px;border-radius:99px;background:var(--line2);position:relative;margin:9px 2px}
+.tog i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:left .15s}
+.tog[aria-checked=true] i{background:var(--teal)} .tog[aria-checked=true] i:after{left:21px}
+.bar{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 8px 0 18px;background:#F3EFE6;color:#4A5170;border:0;border-radius:29px;font:400 16px Inter,sans-serif;text-align:left;cursor:pointer;margin-top:18px}
+.bar .m{width:44px;height:44px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center}
+textarea{width:100%;min-height:150px;background:var(--s1);color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:14px;font:400 17px/1.45 Inter,sans-serif;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+input[type=number]{width:100%;min-height:46px;background:var(--s1);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:0 12px;font:400 16px Inter,sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #232B47;padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:480px;margin:0 auto;display:flex;justify-content:space-around}
+nav button{flex:1;min-height:56px;background:none;border:0;color:var(--mut);font:500 12px Inter,sans-serif;cursor:pointer}
+nav button.on{color:var(--gold);font-weight:600}
+.back{background:none;border:0;color:var(--mut);font:400 14px Inter,sans-serif;min-height:44px;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px}
+.step{display:flex;gap:12px;align-items:flex-start}
+.num{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#0F1424;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.num.gold{background:var(--gold)} .num.x{background:var(--line2);color:var(--tx)}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 Inter,sans-serif;margin:8px 0 0;color:var(--mut2)}
+details>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mut);font-size:13px}
+details>summary::-webkit-details-marker{display:none}
+.sheetbg{position:fixed;inset:0;background:rgba(5,8,16,.7);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:480px;background:var(--s1);border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--tx);color:#0F1424;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;z-index:30;max-width:88%;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lens{min-height:128px;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--tx);font-family:inherit;cursor:pointer}
+.lens b{font-size:17px;font-weight:600}.lens span{font-size:13px;line-height:1.4;color:var(--mut2)}.lens em{font-style:normal;margin-top:auto;font-size:12px;color:var(--mut)}
+.lens.wide{grid-column:span 2;min-height:84px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="main"></main>
+  <nav><div id="nav"></div></nav>
+</div>
+<div id="layer"></div>
+
+<script>
+"use strict";
+/* ============ helpers ============ */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const STAR = (c = "#F5B94A", s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="${c}"/></svg>`;
+const MIC = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B94A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+
+/* ============ state (stored on this phone only) ============ */
+const KEY = "ikhwezi.v1";
+const blank = () => ({ memory: [], intents: [], ledger: [], pending: [], settings: { never: [], jurisdiction: null }, sim: { battery: false, bgdata: false } });
+let S;
+try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { S = blank(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ============ memory: yours, readable, deletable ============ */
+const remember = (text, source, tags = []) => { const f = { id: uid(), text, source, tags, ts: Date.now() }; S.memory.push(f); save(); return f.id; };
+const forget = (id) => { S.memory = S.memory.filter((f) => f.id !== id); save(); };
+
+/* ============ lenses ============ */
+const LENSES = [
+  { id: "general", name: "General", short: "Anything else. Research with sources, in your language.", kw: [], juris: false, tag: "", banner: "", escalate: "", related: [] },
+  { id: "legal", name: "Legal", short: "Your rights, cited to the Act.", tag: "Local law · Cites sources", juris: true,
+    kw: ["law","legal","lawyer","attorney","court","sue","contract","lease","landlord","evict","dismissed","dismissal","ccma","consumer protection","cpa","popia","rights","fine","summons","bail","will","estate","divorce","maintenance","refund","warranty","claim"],
+    banner: "I will only use law from your country and cite it. For deadlines, court papers or money at stake, see a person.", escalate: "a registered attorney or Legal Aid", related: ["money"] },
+  { id: "vehicle", name: "Vehicles", short: "Faults, servicing, what a workshop owes you.", tag: "Safety first", juris: false,
+    kw: ["car","bakkie","engine","gearbox","clutch","brake","tyre","mechanic","service","oil","battery","alternator","overheating","exhaust","suspension","licence disc","roadworthy","accident","motorbike","generator","pump"],
+    banner: "Safety first. If it slips, grinds, pulls, smokes or will not move, do not drive it. A tow is cheaper than an accident.", escalate: "a qualified mechanic for brakes, steering or anything safety-critical", related: ["legal", "money"] },
+  { id: "money", name: "Money and tax", short: "Budgets, debt, SARS. The sums shown.", tag: "Local rules · Cites sources", juris: true,
+    kw: ["budget","loan","debt","tax","sars","insurance","premium","salary","invoice","savings","credit","bank","pay","afford","cost"],
+    banner: "I will show the sums. This is information, not financial advice.", escalate: "a registered financial adviser or tax practitioner", related: ["legal"] },
+  { id: "health", name: "Health", short: "Information, danger signs first, then the clinic.", tag: "Not a diagnosis", juris: true,
+    kw: ["pain","symptom","doctor","clinic","medicine","medication","fever","pregnant","blood","diabetes","headache","injury","sick","dose"],
+    banner: "Information, not a diagnosis. Danger signs first, then the clinic.", escalate: "a doctor or your nearest clinic", related: ["money"] },
+  { id: "sports", name: "Sports", short: "Fixtures and scores, live and time-stamped.", tag: "Live source", juris: false,
+    kw: ["match","score","fixture","league","psl","springboks","bafana","proteas","rugby","soccer","football","cricket","netball","athletics","training plan","coach","team","tournament","transfer"],
+    banner: "Scores and fixtures need a live, time-stamped source, never memory.", escalate: "a coach or physio for injuries and training load", related: ["health"] },
+  { id: "education", name: "Study", short: "Teaches the steps, follows your CAPS grade.", tag: "Learn, not copy", juris: false,
+    kw: ["homework","exam","study","revise","revision","grade","matric","caps","bursary","nsfas","university","essay","assignment","maths","physics","chemistry","accounting","lesson","tutor"],
+    banner: "I teach the steps. I will not write work you hand in as yours.", escalate: "a teacher or lecturer for marking and course rules", related: ["money"] },
+];
+const LENS = Object.fromEntries(LENSES.map((l) => [l.id, l]));
+const JUR = {
+  ZA: ["south africa","south african","sars","ccma","popia","cpa","gauteng","kzn","kwazulu","western cape","eastern cape","limpopo","rand"," zar","rsa","bakkie"],
+  NG: ["nigeria","nigerian","lagos","naira"], KE: ["kenya","kenyan","nairobi","shilling"],
+  GB: ["united kingdom"," uk ","england","gbp"], US: ["united states"," usa ","dollar"],
+};
+const JNAME = { ZA: "South Africa", NG: "Nigeria", KE: "Kenya", GB: "United Kingdom", US: "United States" };
+const countKw = (t, kws) => kws.reduce((n, k) => n + (t.match(new RegExp("(?:^|[^a-z])" + k.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "s?(?![a-z])", "g")) || []).length, 0);
+function route(text) {
+  const t = text.toLowerCase();
+  const ranked = LENSES.filter((l) => l.id !== "general").map((l) => [countKw(t, l.kw), l]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  const lens = ranked.length ? ranked[0][1] : LENS.general;
+  const rec = ranked.slice(1).map((x) => x[1].id);
+  lens.related.forEach((r) => { if (!rec.includes(r) && r !== lens.id) rec.push(r); });
+  const padded = " " + t + " ";
+  let jur = null;
+  for (const [code, kws] of Object.entries(JUR)) if (kws.some((k) => padded.includes(k))) { jur = code; break; }
+  if (!jur) jur = S.settings.jurisdiction;
+  return { lens, jur, needsJur: lens.juris && !jur, rec: rec.map((id) => LENS[id]) };
+}
+
+/* ============ capabilities: what Ikhwezi may DO ============ */
+async function shareOrCopy(title, text) {
+  if (navigator.share) { await navigator.share({ title, text }); return "Opened your share sheet. You choose who gets it."; }
+  await navigator.clipboard.writeText(text); return "Copied to your clipboard. Paste it where you want to send it.";
+}
+const TOOLS = {
+  "device.battery_saver": { label: "Battery saver", risk: "low", sim: true,
+    run: (a) => { S.sim.battery = a.on; return "Battery saver " + (a.on ? "on" : "off"); }, undo: (a) => { S.sim.battery = !a.on; } },
+  "device.restrict_background_data": { label: "Pause background data", risk: "low", sim: true,
+    run: (a) => { S.sim.bgdata = a.on; return "Background data " + (a.on ? "paused" : "resumed"); }, undo: (a) => { S.sim.bgdata = !a.on; } },
+  "check.safety": { label: "Safety check", risk: "read",
+    run: () => "Before anything else:\n• Does it slip, grind, pull, smoke or refuse to move? Then do not drive. Call a tow or a mechanic.\n• Any warning lights on? Note which.\n• If it is drivable, avoid highways and long trips until it is checked." },
+  "check.invoice": { label: "Invoice checklist", risk: "read",
+    run: () => "Find your service invoice and note:\n• The date and the workshop's name and phone\n• Exactly what was done, and any parts fitted\n• The odometer reading\n• Whether a warranty or guarantee is printed on it\nTake clear photos of it and of the fault." },
+  "explain.limits": { label: "What I can and cannot do yet", risk: "read", run: (a) => a.text },
+  "draft.letter": { label: "Letter to the workshop", risk: "high",
+    run: (a) => shareOrCopy("Letter to the workshop", a.text) },
+  "draft.brief": { label: "Brief for an attorney", risk: "high",
+    run: (a) => shareOrCopy("Brief for an attorney", a.text) },
+};
+const RISK_TAG = { read: "Looks only", low: "Small change, reversible", high: "Needs your yes" };
+
+/* ============ planner (hand-written stand-in until the Ikhwezi model exists) ============ */
+function letterText(goal, jur) {
+  return `To: [Workshop name]\nRe: Fault after service. Invoice [number], dated [date]\n\nI had my vehicle ([make, model, registration]) serviced at your workshop on [date]. Soon afterwards this happened:\n\n"${goal.trim()}"\n\nI ask that you inspect the vehicle and repair the fault at no cost to me, and confirm in writing within [7] days when you can do this. I am keeping my invoice, photos and all messages.\n\n${jur === "ZA" ? "If this is not resolved I will take the matter further, including to the Motor Industry Ombud." : "If this is not resolved I will take the matter further."}\n\n[Your name]\n[Your phone number]`;
+}
+function briefText(goal, jur) {
+  return `BRIEF FOR AN ATTORNEY\n\nSituation, in my words:\n${goal.trim()}\n\nWhere this happened: ${jur ? JNAME[jur] : "[country / province]"}\nKey dates: [add]\nAmount involved: [add]\nDocuments I have: [contracts, invoices, messages, photos]\nDeadlines or court papers received: [add]\n\nQuestions for the attorney:\n1. What are my options, and what would each cost?\n2. What deadlines apply to me?\n3. What should I not say or do before we speak?`;
+}
+function limitsText(lens, jur) {
+  let t = `The ${lens.name} lens is set up: it routes your question, applies its guardrails and knows when to send you to a person. What it cannot do yet is research and answer from sources. The Ikhwezi model is not connected, and there is no sourced library for this topic. I will not guess.`;
+  if (lens.id === "health") t += jur === "ZA" ? "\n\nIf this is an emergency, call 112 from any mobile, or 10177 for an ambulance." : "\n\nIf this is an emergency, call your local emergency number now.";
+  if (lens.escalate) t += `\n\nFor now, ask ${lens.escalate}.`;
+  return t;
+}
+function planFor(intent, rt, signal) {
+  if (intent.kind === "standing") {
+    if (intent.tpl === "loadshedding" && signal && signal.kind === "power.loadshedding")
+      return [{ tool: "device.battery_saver", args: { on: true }, why: `${signal.data.stage || "Load-shedding"} is starting and you asked me to keep you reachable` }];
+    if (intent.tpl === "data" && signal && signal.kind === "data.usage" && signal.data.spent >= intent.limit)
+      return [{ tool: "device.restrict_background_data", args: { on: true }, why: `you reached your R${intent.limit} data limit, so background apps are paused` }];
+    return [];
+  }
+  const g = intent.goal, id = rt.lens.id;
+  if (id === "vehicle") return [
+    { tool: "check.safety", args: {}, why: "a fault can be unsafe, so safety comes first" },
+    { tool: "check.invoice", args: {}, why: "your service invoice is your main evidence" },
+    { tool: "draft.letter", args: { text: letterText(g, rt.jur) }, why: "a written complaint to the workshop starts the paper trail. I only prepare it; you decide whether it is sent" },
+  ];
+  if (id === "legal") return [
+    { tool: "explain.limits", args: { text: limitsText(rt.lens, rt.jur) }, why: "I should be honest about what I can back up" },
+    { tool: "draft.brief", args: { text: briefText(g, rt.jur) }, why: "a clear brief saves time and money with an attorney. I only prepare it; you decide whether to share it" },
+  ];
+  return [{ tool: "explain.limits", args: { text: limitsText(rt.lens, rt.jur) }, why: "I should be honest about what I can back up" }];
+}
+
+/* ============ runtime: policy, consent, receipts, undo ============ */
+function decide(intent, step) {
+  if (S.settings.never.includes(step.tool)) return { ok: false, status: "blocked", basis: "You said never to do this" };
+  const t = TOOLS[step.tool];
+  if (!t) return { ok: false, status: "blocked", basis: "No such capability" };
+  if (t.risk === "read") return { ok: true, basis: "Looks only, changes nothing" };
+  if (t.risk === "low" && intent.autonomy === "act") return { ok: true, basis: "Small, reversible change you allowed" };
+  return { ok: "ask" };
+}
+async function execStep(intent, step, basis, lensId) {
+  const t = TOOLS[step.tool];
+  const r = { id: uid(), intentId: intent.id, tool: step.tool, label: t ? t.label : step.tool, args: step.args, why: step.why, ts: Date.now(), basis, lens: lensId || intent.lens || null, sim: !!(t && t.sim), status: "done", result: "" };
+  try { r.result = await t.run(step.args); }
+  catch (e) {
+    if (e && e.name === "AbortError") { r.status = "declined"; r.result = "You closed the share sheet. Nothing was sent."; }
+    else { r.status = "failed"; r.result = (e && e.message) || String(e); }
+  }
+  S.ledger.unshift(r); save();
+  return r;
+}
+async function runPlan(intent, steps, lensId) {
+  const out = [];
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i], d = decide(intent, step);
+    if (d.ok === "ask") { S.pending.push({ id: uid(), intentId: intent.id, step, lens: lensId, goal: intent.goal }); save(); out.push({ pending: true }); break; }
+    if (!d.ok) {
+      const r = { id: uid(), intentId: intent.id, tool: step.tool, label: (TOOLS[step.tool] || {}).label || step.tool, args: step.args, why: step.why, ts: Date.now(), basis: d.basis, lens: lensId, sim: false, status: d.status, result: "" };
+      S.ledger.unshift(r); save(); out.push({ receipt: r }); break;
+    }
+    const r = await execStep(intent, step, d.basis, lensId);
+    out.push({ receipt: r });
+    if (r.status !== "done" && TOOLS[step.tool].risk !== "read") break;
+  }
+  return out;
+}
+
+/* ============ UI state ============ */
+let view = "today", lensView = null, current = null, draft = "", toastT;
+const nav = [["today", "Today"], ["lenses", "Lenses"], ["receipts", "Receipts"]];
+const statusTag = (s) => s === "done" ? `<span class="tag ok">Done</span>` : s === "undone" ? `<span class="tag">Undone</span>` : s === "declined" ? `<span class="tag">Declined</span>` : s === "blocked" ? `<span class="tag gold">Blocked</span>` : `<span class="tag gold">${esc(s)}</span>`;
+function toast(msg) { clearTimeout(toastT); $("#layer").querySelectorAll(".toast").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; $("#layer").appendChild(d); toastT = setTimeout(() => d.remove(), 3200); }
+function sheet(html) { $("#layer").querySelectorAll(".sheetbg").forEach((x) => x.remove()); const d = document.createElement("div"); d.className = "sheetbg"; d.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; d.addEventListener("click", (e) => { if (e.target === d) closeSheet(); }); $("#layer").appendChild(d); }
+function closeSheet() { $("#layer").querySelectorAll(".sheetbg").forEach((x) => x.remove()); }
+function go(v, extra) { view = v; if (v === "lens") lensView = extra; render(); window.scrollTo(0, 0); }
+
+/* ============ views ============ */
+function topbar(right = "") { return `<div class="top"><div class="brand">${STAR()}<span>Ikhwezi</span></div><span class="mut" style="font-size:13px">${right}</span></div>`; }
+const back = (to, label) => `<button class="back" data-a="go" data-v="${to}" aria-label="Back to ${label}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${label}</button>`;
+
+function vToday() {
+  const standing = S.intents.filter((i) => i.kind === "standing");
+  const recent = S.ledger.slice(0, 3);
+  const n = S.pending.length;
+  const date = new Date().toLocaleDateString("en-ZA", { weekday: "short", day: "numeric", month: "short" });
+  let h = topbar(date) + `<h1 class="big">Sawubona.</h1><p class="mut2" style="margin-top:8px;font-size:15px;line-height:1.45">${n ? (n === 1 ? "One thing needs your yes." : n + " things need your yes.") : (standing.length || S.ledger.length ? "Everything is on track. Nothing needs you." : "Tell me what you want done. I will show you the plan before I do anything.")}</p>`;
+  S.pending.forEach((p) => {
+    const t = TOOLS[p.step.tool];
+    h += `<div class="card hi" style="margin-top:16px"><div class="row"><span class="lab" style="margin:0;color:var(--gold)">Needs your yes</span></div>
+      <div class="serif" style="font-size:19px;margin-top:8px;line-height:1.25">${esc(t.label)}</div>
+      <div class="mut2" style="font-size:14px;line-height:1.45;margin-top:6px">${esc(p.step.why.charAt(0).toUpperCase() + p.step.why.slice(1))}.</div>
+      ${p.step.args.text ? `<details><summary>Read it first</summary><pre>${esc(p.step.args.text)}</pre></details>` : ""}
+      <div class="btns"><button class="btn" data-a="approve" data-id="${p.id}">Yes, go ahead</button><button class="btn ghost" data-a="decline" data-id="${p.id}">Not now</button></div></div>`;
+  });
+  if (!standing.length && !S.ledger.length && !n) {
+    h += `<div class="lab">Start here</div><div class="card"><div class="t1">Try one of these</div><div style="margin-top:10px">` +
+      ["My gearbox failed two weeks after the service. What now?", "Can my landlord evict me without a court order?", "Help me revise for my matric maths exam"].map((x) => `<button class="chip" data-a="example" data-t="${esc(x)}">${esc(x)}</button>`).join("") + `</div></div>`;
+  }
+  h += `<div class="lab">Watching for you</div>`;
+  if (!standing.length) h += `<div class="card"><div class="t2" style="margin:0">Nothing yet. Standing intents keep working without you typing.</div></div>`;
+  standing.forEach((i) => { h += `<div class="card row"><div class="grow"><div class="t1">${esc(i.goal)}</div><div class="t2">${i.tpl === "loadshedding" ? "Turns on battery saver when load-shedding starts" : "Pauses background data at R" + i.limit}</div></div><button class="tog" role="switch" aria-checked="${i.active}" aria-label="Active" data-a="toggle" data-id="${i.id}"><i></i></button></div>`; });
+  h += `<button class="btn ghost full" data-a="addstanding" style="margin-top:2px">Add something to watch</button>`;
+  if (typeof Notification !== "undefined" && Notification.permission === "default" && standing.length) h += `<button class="btn ghost full" data-a="notif" style="margin-top:10px">Allow notifications so I can reach you</button>`;
+  if (recent.length) {
+    h += `<div class="lab">Done for you</div>`;
+    recent.forEach((r) => { h += `<div class="card row"><div class="grow"><div class="t1">${esc(r.label)}${r.sim ? ` <span class="tag">Simulated</span>` : ""}</div><div class="t2">Because ${esc(r.why)}.</div></div>${r.status === "done" && TOOLS[r.tool] && TOOLS[r.tool].undo ? `<button class="btn ghost sm" data-a="undo" data-id="${r.id}">Undo</button>` : statusTag(r.status)}</div>`; });
+  }
+  h += `<button class="bar" data-a="compose"><span style="flex:1">Say or type what you want done</span><span class="m">${MIC}</span></button>`;
+  h += `<details style="margin-top:22px"><summary>Try a signal (demo)</summary><div class="card"><div class="t2" style="margin:0 0 10px">Real signals come later. These pretend the world changed so you can see standing intents act.</div>
+    <button class="chip" data-a="signal" data-k="power.loadshedding">Stage 4 load-shedding starts</button><button class="chip" data-a="signal" data-k="data.usage">My data reaches the limit</button>
+    <div class="t2">Simulated phone state: battery saver ${S.sim.battery ? "on" : "off"}, background data ${S.sim.bgdata ? "paused" : "running"}.</div></div></details>`;
+  return h;
+}
+
+function vCompose() {
+  return back("today", "Today") + `<div class="lab" style="margin-top:10px">What do you want done?</div>
+    <textarea id="ta" placeholder="Say it the way you would tell a friend. Any language." aria-label="What do you want done?">${esc(draft)}</textarea>
+    <div class="btns"><button class="btn" data-a="submit">Show me the plan</button>${(window.SpeechRecognition || window.webkitSpeechRecognition) ? `<button class="btn ghost" data-a="mic" style="flex:0 0 auto">${MIC.replace("#F5B94A", "#F3EFE6")} Speak</button>` : ""}</div>
+    <p class="t2" style="margin-top:14px">Nothing happens yet. You see the plan first, and anything that touches other people waits for your yes.</p>`;
+}
+
+function stepTag(step, intent) { const t = TOOLS[step.tool]; if (!t) return "No such capability"; if (t.risk === "low" && intent.autonomy === "act") return "Small change, you allowed it"; return RISK_TAG[t.risk]; }
+function vPlan() {
+  const c = current; if (!c) return vToday();
+  const rt = c.rt, intent = c.intent;
+  let h = back("today", "Today") + `<div class="lab" style="margin-top:10px">You said</div><p class="serif" style="font-size:25px;line-height:1.25">${esc(intent.goal)}</p>`;
+  h += `<div class="lab">I read this as</div><div class="card gold"><div style="font-size:16px;font-weight:600">${esc(rt.lens.name)}</div><div class="t2" style="color:var(--mut2)">${esc(rt.lens.short)}</div></div>`;
+  if (rt.needsJur) {
+    h += `<div class="card hi"><div class="t1">Which country are you in?</div><div class="t2" style="margin-bottom:10px">${esc(rt.lens.name)} answers depend on where you are, and I will not guess a country's law.</div>${Object.entries(JNAME).map(([k, v]) => `<button class="chip" data-a="setjur" data-j="${k}">${v}</button>`).join("")}</div>`;
+    return h;
+  }
+  if (rt.jur && rt.lens.juris) h += `<div class="t2" style="margin:-2px 0 8px">Using: ${esc(JNAME[rt.jur])}</div>`;
+  if (rt.rec.length) h += `<div class="t2" style="margin:12px 0 8px">You will probably need these next</div>` + rt.rec.map((l) => `<button class="chip" data-a="lens" data-id="${l.id}">${esc(l.name)}</button>`).join("");
+  if (rt.lens.banner) h += `<div class="card warn" style="margin-top:8px;font-size:14px;line-height:1.45"><strong style="color:var(--coral)">${rt.lens.id === "vehicle" ? "Safety first." : "Note."}</strong> ${esc(rt.lens.banner.replace(/^Safety first\.\s*/, ""))}</div>`;
+  h += `<div class="lab">What I will do</div>`;
+  c.steps.forEach((s, i) => {
+    const res = c.results && c.results[i], t = TOOLS[s.tool];
+    h += `<div class="card"><div class="step"><span class="num ${t.risk === "high" ? "gold" : ""}">${i + 1}</span><div class="grow"><div class="t1">${esc(t.label)}</div><div class="t2" style="color:${t.risk === "high" ? "var(--gold)" : "var(--mut)"}">${esc(stepTag(s, intent))}. ${esc(s.why.charAt(0).toUpperCase() + s.why.slice(1))}.</div>`;
+    if (res && res.pending) h += `<div class="t2" style="margin-top:8px;color:var(--gold)">Waiting for your yes on Today.</div>`;
+    else if (res && res.receipt) h += `<div style="margin-top:8px">${statusTag(res.receipt.status)}</div>${res.receipt.result ? `<pre>${esc(res.receipt.result)}</pre>` : ""}`;
+    h += `</div></div></div>`;
+  });
+  if (!c.results) h += `<div class="btns"><button class="btn" data-a="run">Go ahead with the plan</button></div>`;
+  else h += `<div class="btns"><button class="btn ghost" data-a="go" data-v="today">Back to Today</button></div>`;
+  return h;
+}
+
+function vLenses() {
+  const wide = (l) => l.id === "general" ? " wide" : "";
+  return topbar() + `<h1 class="big" style="font-size:32px">Lenses</h1><p class="mut" style="margin-top:8px;font-size:14px;line-height:1.45">You never have to pick one. I choose from what you say, and suggest the next. Open one yourself when you want to.</p>
+    <div class="grid" style="margin-top:18px">${LENSES.map((l) => `<button class="lens${wide(l)}" data-a="lens" data-id="${l.id}"><b>${esc(l.name)}</b><span>${esc(l.short)}</span>${l.tag ? `<em>${esc(l.tag)}</em>` : ""}</button>`).join("")}</div>`;
+}
+function vLens() {
+  const l = LENS[lensView]; if (!l) return vLenses();
+  const jur = S.settings.jurisdiction;
+  return back("lenses", "Lenses") + `<h1 class="big" style="font-size:32px;margin-top:6px">${esc(l.name)}</h1><p class="mut2" style="margin-top:8px;font-size:15px;line-height:1.45">${esc(l.short)}</p>
+    ${l.juris ? `<div class="lab">Where you are</div><div>${Object.entries(JNAME).map(([k, v]) => `<button class="chip ${jur === k ? "on" : ""}" data-a="setjur2" data-j="${k}">${v}</button>`).join("")}</div>` : ""}
+    <div class="lab">Rules this lens follows</div><div class="card"><div class="t1" style="line-height:1.5">${esc(l.banner || "No special rules. I stay honest about what I can back up.")}</div></div>
+    ${l.escalate ? `<div class="lab">When to bring in a person</div><div class="card"><div class="t1" style="line-height:1.5">Ask ${esc(l.escalate)}.</div></div>` : ""}
+    <div class="btns"><button class="btn" data-a="example" data-t="">Ask in this lens</button></div>`;
+}
+
+function vReceipts() {
+  let h = topbar() + `<h1 class="big" style="font-size:32px">Receipts</h1><p class="mut" style="margin-top:8px;font-size:14px;line-height:1.45">Everything I did for you: what, why, and how to reverse it.</p>`;
+  if (!S.ledger.length) h += `<div class="card" style="margin-top:16px"><div class="t2" style="margin:0">Nothing yet. When I act, it shows up here.</div></div>`;
+  S.ledger.slice(0, 30).forEach((r) => {
+    const t = TOOLS[r.tool];
+    h += `<div class="card hi" style="margin-top:12px"><div class="row"><div class="t1 grow">${esc(r.label)}${r.sim ? ` <span class="tag">Simulated</span>` : ""}</div>${statusTag(r.status)}</div>
+      <div class="t2" style="color:var(--mut2);font-size:14px;margin-top:8px"><strong style="color:var(--tx)">Why:</strong> ${esc(r.why)}.</div>
+      <div class="t2" style="color:var(--mut2);font-size:14px"><strong style="color:var(--tx)">Allowed by:</strong> ${esc(r.basis)}.</div>
+      <div class="t2">${new Date(r.ts).toLocaleString("en-ZA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
+      ${r.result ? `<details><summary>What it did</summary><pre>${esc(r.result)}</pre></details>` : ""}
+      <div class="btns">${r.status === "done" && t && t.undo ? `<button class="btn ghost sm" data-a="undo" data-id="${r.id}">Undo</button>` : ""}${t && t.risk !== "read" && !S.settings.never.includes(r.tool) ? `<button class="btn ghost sm" data-a="never" data-t="${r.tool}">Never do this</button>` : ""}</div></div>`;
+  });
+  if (S.settings.never.length) h += `<div class="lab">Things I must never do</div>` + S.settings.never.map((n) => `<div class="card row"><div class="grow t1">${esc((TOOLS[n] || {}).label || n)}</div><button class="link" style="color:var(--mut2)" data-a="allow" data-t="${n}">Allow again</button></div>`).join("");
+  h += `<h2 class="sec">What I know about you</h2><p class="mut" style="margin-top:6px;font-size:14px;line-height:1.45">Stored on this phone only. You can read it, export it, or delete any line.</p><div style="margin-top:12px">`;
+  if (!S.memory.length) h += `<div class="card"><div class="t2" style="margin:0">Nothing yet.</div></div>`;
+  S.memory.forEach((f) => { h += `<div class="card row"><div class="grow"><div class="t1" style="font-size:14px">${esc(f.text)}</div><div class="t2">${esc(f.source)}</div></div><button class="link" data-a="forget" data-id="${f.id}">Forget</button></div>`; });
+  h += `</div><div class="btns"><button class="btn ghost" data-a="export">Export everything</button><button class="btn danger" data-a="forgetall">Forget all</button></div>
+    <p class="t2" style="margin-top:22px;line-height:1.5">Demo build: phone settings, load-shedding and data signals are simulated, and standing intents react while the app is open. Letters and briefs are real drafts that you choose whether to send.</p>`;
+  return h;
+}
+
+function render() {
+  const v = { today: vToday, compose: vCompose, plan: vPlan, lenses: vLenses, lens: vLens, receipts: vReceipts }[view] || vToday;
+  $("#main").innerHTML = v();
+  const tab = view === "lens" ? "lenses" : view === "plan" || view === "compose" ? "today" : view;
+  $("#nav").innerHTML = nav.map(([k, n]) => `<button class="${k === tab ? "on" : ""}" data-a="go" data-v="${k}" ${k === tab ? 'aria-current="page"' : ""}>${n}</button>`).join("");
+  if (view === "compose") { const ta = $("#ta"); if (ta) { ta.addEventListener("input", () => (draft = ta.value)); } }
+}
+
+/* ============ actions ============ */
+async function onSignal(kind, data) {
+  let acted = [];
+  for (const i of S.intents.filter((x) => x.kind === "standing" && x.active)) {
+    const steps = planFor(i, null, { kind, data });
+    if (steps.length) acted.push(...(await runPlan(i, steps, null)));
+  }
+  const done = acted.filter((a) => a.receipt && a.receipt.status === "done");
+  if (done.length) notify("Ikhwezi", done[0].receipt.label + ": " + done[0].receipt.why);
+  toast(done.length ? done.length + " thing" + (done.length > 1 ? "s" : "") + " done for you. See Today." : "No standing intent needed to act on that.");
+  render();
+}
+async function notify(title, body) {
+  try {
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration());
+    if (reg) reg.showNotification(title, { body, icon: "icon-192.png" }); else new Notification(title, { body });
+  } catch (e) {}
+}
+function startIntent(text) {
+  const intent = { id: uid(), kind: "once", goal: text.trim(), ts: Date.now() };
+  const rt = route(intent.goal); intent.lens = rt.lens.id;
+  current = { intent, rt, steps: planFor(intent, rt), results: null };
+  S.intents.unshift(intent); S.intents = S.intents.slice(0, 60); save();
+  go("plan");
+}
+const A = {
+  go: (el) => go(el.dataset.v),
+  compose: () => go("compose"),
+  example: (el) => { draft = el.dataset.t || ""; go("compose"); },
+  submit: () => { const t = ($("#ta").value || "").trim(); if (!t) return toast("Type or say what you want done."); draft = ""; startIntent(t); },
+  run: async () => { const c = current; c.results = await runPlan(c.intent, c.steps, c.rt.lens.id); render(); },
+  setjur: (el) => { setJur(el.dataset.j); current.rt = route(current.intent.goal); current.steps = planFor(current.intent, current.rt); render(); },
+  setjur2: (el) => { setJur(el.dataset.j); render(); },
+  lens: (el) => go("lens", el.dataset.id),
+  approve: async (el) => {
+    const i = S.pending.findIndex((p) => p.id === el.dataset.id); if (i < 0) return;
+    const p = S.pending.splice(i, 1)[0]; save();
+    const intent = S.intents.find((x) => x.id === p.intentId) || { id: p.intentId, goal: p.goal };
+    const r = await execStep(intent, p.step, "You approved it", p.lens);
+    toast(r.status === "done" ? r.result : r.result || "Not done."); render();
+  },
+  decline: async (el) => {
+    const i = S.pending.findIndex((p) => p.id === el.dataset.id); if (i < 0) return;
+    const p = S.pending.splice(i, 1)[0];
+    S.ledger.unshift({ id: uid(), intentId: p.intentId, tool: p.step.tool, label: TOOLS[p.step.tool].label, args: p.step.args, why: p.step.why, ts: Date.now(), basis: "You said not now", lens: p.lens, sim: false, status: "declined", result: "" });
+    save(); render();
+  },
+  undo: (el) => {
+    const r = S.ledger.find((x) => x.id === el.dataset.id), t = r && TOOLS[r.tool];
+    if (r && r.status === "done" && t && t.undo) { t.undo(r.args); r.status = "undone"; save(); toast("Undone."); render(); }
+  },
+  never: (el) => { if (!S.settings.never.includes(el.dataset.t)) S.settings.never.push(el.dataset.t); save(); toast("Understood. I will never do that."); render(); },
+  allow: (el) => { S.settings.never = S.settings.never.filter((x) => x !== el.dataset.t); save(); render(); },
+  toggle: (el) => { const i = S.intents.find((x) => x.id === el.dataset.id); if (i) { i.active = !i.active; save(); render(); } },
+  signal: (el) => {
+    if (el.dataset.k === "data.usage") { const d = S.intents.find((x) => x.tpl === "data" && x.active); return onSignal("data.usage", { spent: d ? d.limit : 300 }); }
+    return onSignal("power.loadshedding", { stage: "Stage 4" });
+  },
+  notif: async () => { try { await Notification.requestPermission(); } catch (e) {} render(); },
+  addstanding: () => sheet(`<h2 class="serif" style="font-size:24px">What should I watch for?</h2><p class="mut" style="margin:8px 0 14px;font-size:14px;line-height:1.45">These let me make small, reversible changes without asking. Anything bigger still waits for your yes.</p>
+    <button class="card hi" style="width:100%;text-align:left;color:var(--tx);cursor:pointer;font-family:inherit" data-a="addls"><div class="t1">Keep me reachable during load-shedding</div><div class="t2">Turns on battery saver when it starts</div></button>
+    <div class="card hi"><div class="t1">Keep data under a monthly limit</div><label class="t2" for="lim">Limit in rand</label><div class="row" style="margin-top:8px"><input id="lim" type="number" inputmode="numeric" value="300" min="1"><button class="btn sm" data-a="adddata">Add</button></div></div>
+    <button class="btn ghost full" data-a="closesheet">Cancel</button>`),
+  closesheet: () => closeSheet(),
+  addls: () => { addStanding({ tpl: "loadshedding", goal: "Keep me reachable during load-shedding" }); },
+  adddata: () => { const v = Math.max(1, parseInt($("#lim").value, 10) || 300); addStanding({ tpl: "data", goal: "Keep data under R" + v + " a month", limit: v }); },
+  forget: (el) => { forget(el.dataset.id); render(); },
+  forgetall: () => sheet(`<h2 class="serif" style="font-size:24px">Forget everything?</h2><p class="mut" style="margin:8px 0 14px;font-size:14px;line-height:1.45">This deletes what I know about you from this phone. Your receipts stay.</p><div class="btns"><button class="btn danger" data-a="forgetall2">Forget all</button><button class="btn ghost" data-a="closesheet">Cancel</button></div>`),
+  forgetall2: () => { S.memory = []; S.settings.jurisdiction = null; save(); closeSheet(); render(); },
+  export: () => sheet(`<h2 class="serif" style="font-size:24px">Everything I know</h2><textarea id="exp" readonly style="min-height:200px;font-size:13px">${esc(JSON.stringify(S.memory, null, 2))}</textarea><div class="btns"><button class="btn" data-a="copyexp">Copy</button><button class="btn ghost" data-a="closesheet">Close</button></div>`),
+  copyexp: async () => { try { await navigator.clipboard.writeText($("#exp").value); toast("Copied."); } catch (e) { $("#exp").select(); toast("Select all and copy."); } },
+  mic: () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+    const r = new SR(); r.lang = "en-ZA"; r.interimResults = false;
+    r.onresult = (e) => { draft = (draft ? draft + " " : "") + e.results[0][0].transcript; render(); };
+    r.onerror = () => toast("I could not hear that. You can type instead.");
+    try { r.start(); toast("Listening…"); } catch (e) { toast("Voice is not available here."); }
+  },
+};
+function setJur(code) {
+  S.settings.jurisdiction = code;
+  S.memory = S.memory.filter((f) => !f.tags.includes("jurisdiction"));
+  remember("Lives in " + JNAME[code], "You told me", ["jurisdiction"]);
+}
+function addStanding(o) {
+  const i = Object.assign({ id: uid(), kind: "standing", autonomy: "act", active: true, ts: Date.now() }, o);
+  S.intents.unshift(i); remember("Standing intent: " + i.goal, "intent:" + i.id, ["standing"]); closeSheet(); render(); toast("Added. I am watching.");
+}
+document.addEventListener("click", (e) => { const el = e.target.closest("[data-a]"); if (el && A[el.dataset.a]) A[el.dataset.a](el); });
+
+/* ============ boot ============ */
+render();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
